@@ -7,6 +7,7 @@ const DashboardPage = async () => {
   let name = "";
   let role = "";
   const response = await GetMeApi()
+  console.log(response);
   if (!response.status){
     redirect('/admin/login')
   } else {

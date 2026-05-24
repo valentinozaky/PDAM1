@@ -15,7 +15,7 @@ const GetMeApi = async (): Promise<ResponseData> => {
         const response = await axios.get(`${process.env.NEXT_PUBLIC_BASE_URL}/admins/me`, {
             headers: {
                 "Content-Type": "application/json",
-                'app-key': '757bdc7aa834d9e4e585bf6541c7e90891ee0e3b',
+                'app-key': 'e3676a2c0cc68676be1523f4a7eeeef798ee28ab',
                 Authorization: `Bearer ${token}`
             }
         });
@@ -26,6 +26,7 @@ const GetMeApi = async (): Promise<ResponseData> => {
             data: data.data       
         };
     } catch (error) {
+        console.error("Error fetching user data:", error);
         return{
             status:false,          
             message: "Failed to fetch user data",          

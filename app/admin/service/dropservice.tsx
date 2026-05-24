@@ -1,30 +1,36 @@
 'use client'
 import { useRouter } from 'next/navigation';
-import { confirmAlert } from "react-confirm-alert";
-import "react-confirm-alert/src/react-confirm-alert.css";
+// import { confirmAlert } from "react-confirm-alert";
+// import "react-confirm-alert/src/react-confirm-alert.css";
 import { DropService } from '@/services/service';
 
 
 const DropServiceButton = ({serviceId}: {serviceId: number}) => {
     const router = useRouter()
     const handleDelete = async () => {
-        confirmAlert({
-            title: 'Confirm to delete', 
-            message: 'Are you sure to delete this service?',
-            buttons: [
-                {
-                    label: 'Yes',
-                    onClick: async () => {
-                        await DropService(serviceId);
-                        router.refresh()
-                    }
-                },
-                {
-                    label: 'No',
-                    onClick: () => {}
-                }
-            ]
-        });
+        const response = await DropService(serviceId);
+        if(response.status){
+            router.refresh()
+        } else {
+            alert(response.message)
+        }
+        // confirmAlert({
+        //     title: 'Confirm to delete', 
+        //     message: 'Are you sure to delete this service?',
+        //     buttons: [
+        //         {
+        //             label: 'Yes',
+        //             onClick: async () => {
+        //                 await DropService(serviceId);
+        //                 router.refresh()
+        //             }
+        //         },
+        //         {
+        //             label: 'No',
+        //             onClick: () => {}
+        //         }
+        //     ]
+        // });
     }
     return (
         <div>
